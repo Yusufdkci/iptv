@@ -1,0 +1,78 @@
+name: BeIN Sports 1 Güncelle
+
+on:
+  workflow_dispatch:
+    inputs:
+      stream_url:
+        description: "Yetkili M3U8 yayın adresi"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-channel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python ile kanalı güncelle
+        env:
+          STREAM_URL: ${{ inputs.stream_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          from pathlib import Path
+
+          path = Path("liste.m3u")
+          url = os.environ["STREAM_URL"].strip()
+
+          parsed = urlparse(url)
+          if parsed.scheme not in ("http", "https") or not parsed.netloc:
+              raise SystemExit("Geçersiz yayın adresi.")
+
+          lines = path.read_text(encoding="utf-8").splitlines()
+
+          target = "#EXTINF:"
+          matches = [
+              i for i, line in enumerate(lines)
+              if line.startswith(target)
+              and line.rstrip().endswith(",BeIN Sports 1 kapalı")
+          ]
+
+          if len(matches) != 1:
+              raise SystemExit(
+                  f"Tam olarak bir kanal bulunmalı. Bulunan: {len(matches)}"
+              )
+
+          start = matches[0]
+          for i in range(start + 1, len(lines)):
+              if lines[i].startswith("#EXTINF:"):
+                  break
+              if lines[i].strip() and not lines[i].startswith("#"):
+                  lines[i] = url
+                  break
+          else:
+              raise SystemExit("Kanalın yayın adresi bulunamadı.")
+
+          path.write_text(
+              "\n".join(lines) + "\n",
+              encoding="utf-8"
+          )
+
+          print("BeIN Sports 1 adresi güncellendi.")
+          PY
+
+      - name: GitHub'a kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add liste.m3u
+          git diff --cached --quiet || (
+            git commit -m "BeIN Sports 1 yayın adresini güncelle" &&
+            git push
+          )
