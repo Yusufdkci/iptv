@@ -39,16 +39,13 @@ https://v.gd/canlitv01
 - iOS (CloudStream, GoTV) ve Android (Televizo) ile uyumludur
 - Kısa linkler yönlendirme amaçlıdır
 
-## 📝 Not
-Linkler kaybolmaması için bu dosyada tutulmaktadır.
+## 🔗 Kısa Linkler
+Yukarıdaki kısa linkler, IPTV uygulamalarında daha kolay kullanım için oluşturulmuştur, listeyi eklemek için kullanılabilir:
 
 -------------------------------------------
 
-## 🔗 Kısa Linkler
-Yukarıdaki kısa linkler, IPTV uygulamalarında daha kolay kullanım için oluşturulmuştur:
-
-## 🔗 Kısa Linkler
-Yukarıdaki kısa linkler, IPTV uygulamalarında listeyi eklemek için kullanılabilir:
+## 📝 Not
+Linkler kaybolmaması için bu dosyada tutulmaktadır.
 
 
 
